@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edite Sozinho com IA | Você grava. O Muse edita.</title>
+<meta name="description" content="Edite Sozinho com IA: o Musetor transforma o Muse, o app de IA da Meta, no seu editor de Reels, TikTok e Shorts. R$ 17, pagamento único.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#F3F7FC; --line:#E3EAF4;
+    --navy:#13294B; --blue:#2F5BD3; --blue2:#5B8DEF; --soft:#E8F0FE;
+    --text:#24324A; --muted:#5E6B80; --ok:#1F9D63; --no:#C2414B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .grid-bg{background-color:var(--bg2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .narrow{max-width:720px;margin:0 auto}
+  section{padding:72px 0}
+  h1,h2{font-family:"DM Serif Display",Georgia,serif;color:var(--navy);font-weight:400;line-height:1.1}
+  h1{font-size:clamp(40px,7vw,66px)}
+  h2{font-size:clamp(30px,5vw,44px);margin-bottom:20px}
+  h3{color:var(--navy);font-size:19px;font-weight:700;margin-bottom:6px}
+  p+p{margin-top:14px}
+  .blue{color:var(--blue)}
+  .tag{display:inline-block;background:var(--soft);color:var(--blue);font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+  .lead{font-size:19px;color:var(--muted);margin:18px 0 28px}
+  .cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:17px 30px;border-radius:14px;box-shadow:0 10px 24px rgba(47,91,211,.28);transition:transform .15s,background .15s}
+  .cta:hover{background:#2449B5;transform:translateY(-2px)}
+  .micro{font-size:14px;color:var(--muted);margin-top:12px}
+  .brand{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;color:var(--navy)}
+  .brand span{font-size:13px;letter-spacing:.12em;color:var(--blue);font-weight:600}
+
+  /* HERO */
+  .hero{padding:24px 0 72px}
+  .hero-grid{display:grid;gap:44px;align-items:center}
+  @media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+  .phone{width:290px;max-width:100%;margin:0 auto;background:#fff;border:10px solid #fff;border-radius:42px;box-shadow:0 0 0 1px var(--line),0 30px 60px rgba(19,41,75,.16);padding:18px 12px 22px}
+  .phone .top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--navy);padding:0 6px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue))}
+  .msg{font-size:14px;line-height:1.4;padding:10px 13px;border-radius:16px;margin:8px 0;max-width:86%}
+  .me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .ai{background:var(--bg2);color:var(--text);border-bottom-left-radius:5px}
+  .vid{height:150px;border-radius:12px;background:linear-gradient(160deg,#cfe0ff,#eef4ff);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;margin-top:6px;position:relative}
+  .vid::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-40%,-60%);border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+  .vid em{font-style:normal;background:#fff;color:var(--navy);font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px}
+
+  /* CARDS / LISTS */
+  .scene{list-style:none;display:grid;gap:12px;margin:26px 0}
+  .scene li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .cards{display:grid;gap:16px;margin-top:30px}
+  @media(min-width:760px){.cards.c3{grid-template-columns:repeat(3,1fr)}.cards.c2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+  .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+  .card code{background:var(--soft);color:var(--blue);padding:2px 6px;border-radius:6px;font-size:14px}
+  .checks{list-style:none;display:grid;gap:10px;margin-top:24px}
+  @media(min-width:760px){.checks.two{grid-template-columns:1fr 1fr;column-gap:28px}}
+  .checks li{padding-left:32px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .nos li::before{content:"✕";background:#FBEAEC;color:var(--no)}
+  .quote{font-family:"DM Serif Display",serif;font-size:clamp(26px,4vw,34px);color:var(--navy);line-height:1.25;border-left:4px solid var(--blue);padding-left:20px;margin:28px 0}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:34px;color:var(--blue);line-height:1}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* COMPARE */
+  .compare{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);font-size:15px}
+  .compare td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .compare tr:last-child td{border-bottom:0;background:var(--soft);font-weight:600;color:var(--navy)}
+  .compare td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+
+  /* PRICE */
+  .price-box{background:#fff;border:2px solid var(--blue);border-radius:24px;padding:34px 24px;text-align:center;box-shadow:0 24px 50px rgba(47,91,211,.12)}
+  .price-box .old{color:var(--muted);font-size:15px}
+  .price{font-family:"DM Serif Display",serif;font-size:76px;color:var(--navy);line-height:1;margin:8px 0}
+  .price small{font-size:30px}
+  .box-list{list-style:none;text-align:left;max-width:420px;margin:22px auto 26px;display:grid;gap:10px}
+  .box-list li{padding-left:30px;position:relative}
+  .box-list li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
+  .guarantee{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px;text-align:left}
+  .seal{flex:0 0 74px;height:74px;border-radius:50%;background:var(--soft);border:2px dashed var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--blue);font-weight:700;line-height:1}
+  .seal b{font-size:28px}.seal span{font-size:11px}
+
+  /* FAQ */
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--blue);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--muted)}
+
+  footer{padding:40px 0 110px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+  footer b{color:var(--navy)}
+
+  /* barra fixa no celular */
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:10;transform:translateY(110%);transition:transform .25s}
+  .sticky.show{transform:none}
+  .sticky div{font-size:13px;color:var(--muted);line-height:1.2}
+  .sticky div b{display:block;color:var(--navy);font-size:18px}
+  .sticky .cta{padding:12px 18px;font-size:16px;box-shadow:none}
+  @media(min-width:860px){.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPO ============ -->
+<header class="grid-bg">
+  <div class="wrap">
+    <div class="brand"><b>Edite Sozinho com IA</b><span>WK LABS</span></div>
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">Para quem grava no celular e trava na edição</span>
+          <h1>Você grava.<br><span class="blue">O Muse edita.</span></h1>
+          <p class="lead">Com o <b>Musetor</b>, a ferramenta deste curso, você transforma o Muse, o app de IA da Meta, no seu editor de Reels, TikTok e Shorts. Você manda os takes. Ele corta, legenda e entrega o vídeo pronto pra postar. Você só aprova.</p>
+          <a class="cta" href="#preco">Quero editar sozinho por R$ 17</a>
+          <p class="micro">Pagamento único · Acesso na hora · 7 dias de garantia</p>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="top"><span class="dot"></span>Muse</div>
+          <div class="msg me">edita meu vídeo pro Reels 🎬</div>
+          <div class="msg ai">Recebi 6 takes. Plano:<br>0:00 gancho "olha o antes"<br>tirei as pausas<br>legenda azul, 2 linhas<br><b>Posso editar assim?</b></div>
+          <div class="msg me">OK</div>
+          <div class="msg ai">Pronto ✅ v1, vertical 9:16
+            <div class="vid"><em>pronto pra postar</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FERIDA ============ -->
+<section>
+  <div class="wrap narrow">
+    <h2>Conhece essa cena?</h2>
+    <ul class="scene">
+      <li>📱 Doze takes parados na galeria há uma semana. Você gravou. Só não editou.</li>
+      <li>⏳ Uma hora no app de edição pra sair um vídeo de 30 segundos.</li>
+      <li>✂️ Corte no meio da palavra, legenda saindo da tela, aquele silêncio no começo.</li>
+      <li>😮‍💨 E o vídeo que não sai, porque editar cansa mais do que gravar.</li>
+    </ul>
+    <p>Enquanto isso, o seu concorrente posta todo dia.</p>
+  </div>
+</section>
+
+<!-- ============ INIMIGO + REVELAÇÃO ============ -->
+<section class="grid-bg">
+  <div class="wrap narrow">
+    <h2>Não é falta de talento.<br><span class="blue">É o jeito de editar.</span></h2>
+    <p>Os apps de edição te dão duzentos botões e nenhum critério. Você ainda precisa decidir onde cortar, que legenda usar, qual transição colocar e quanto tempo o vídeo deve ter.</p>
+    <p>Você não precisa de mais um botão. Precisa de alguém que saiba editar e faça isso por você.</p>
+    <p class="quote">O Muse já sabe mexer em vídeo. O que faltava era ensinar ele a editar como editor.</p>
+    <p>É isso que o Musetor faz. Ele é um conjunto de instruções que você manda pro Muse uma vez só. A partir daí, toda vez que você pedir "edita meu vídeo", o Muse segue as regras de quem edita vídeo curto:</p>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>regras de corte</span></div>
+      <div class="stat"><b>10</b><span>fórmulas de gancho</span></div>
+      <div class="stat"><b>10</b><span>transições, cada uma no momento certo</span></div>
+      <div class="stat"><b>5</b><span>estilos de legenda</span></div>
+      <div class="stat"><b>8</b><span>estruturas por nicho</span></div>
+      <div class="stat"><b>9</b><span>comandos rápidos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section>
+  <div class="wrap">
+    <div class="narrow"><h2>Como funciona, na prática</h2>
+    <p>Tudo pelo celular, conversando com o Muse como você conversaria com uma pessoa.</p></div>
+    <div class="cards c3">
+      <div class="card"><span class="num">1</span><h3>Instale uma vez</h3><p>Você manda o PDF do Musetor pro Muse com uma mensagem. Ele responde "✅ Musetor instalado!". Nunca mais precisa repetir.</p></div>
+      <div class="card"><span class="num">2</span><h3>Mande os takes</h3><p>Abra uma conversa nova, escreva "edita meu vídeo" e mande os vídeos da galeria. Ele assiste tudo e te mostra o plano da edição.</p></div>
+      <div class="card"><span class="num">3</span><h3>Aprove e poste</h3><p>Responda "OK" e receba o vídeo pronto, vertical. Quer mudar? "Deixa mais curto", "muda a legenda". Cada pedido vira uma versão nova.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O QUE ELE FAZ ============ -->
+<section class="grid-bg">
+  <div class="wrap narrow">
+    <h2>O que o Muse passa a fazer por você</h2>
+    <ul class="checks two">
+      <li>Tira silêncios, respirações e pausas longas</li>
+      <li>Começa pelo momento mais forte, nada de "oi gente"</li>
+      <li>Sugere 3 ganchos pros primeiros 3 segundos</li>
+      <li>Legenda de no máximo 2 linhas, no tempo da fala</li>
+      <li>Transições só quando fazem sentido</li>
+      <li>Zoom de ênfase nas frases importantes</li>
+      <li>Narração com voz pronta ou com a sua gravação</li>
+      <li>Copia o estilo de um vídeo que você goste</li>
+      <li>Confere o vídeo antes de te entregar</li>
+      <li>Escreve a legenda do post e as hashtags</li>
+    </ul>
+    <p style="margin-top:28px">E tem os comandos rápidos: <b>/gancho</b>, <b>/curto</b>, <b>/legenda</b>, <b>/transicao</b>, <b>/post</b>, <b>/roteiro</b>. Uma palavra e ele já sabe o que fazer.</p>
+  </div>
+</section>
+
+<!-- ============ PARA QUEM ============ -->
+<section>
+  <div class="wrap">
+    <div class="narrow"><h2>Pra quem é</h2></div>
+    <div class="cards c3">
+      <div class="card"><h3>🛍️ Quem vende</h3><p>Loja, serviço, estética, comida. Você precisa aparecer todo dia e não tem tempo nem dinheiro pra pagar editor.</p></div>
+      <div class="card"><h3>🎥 Quem cria conteúdo</h3><p>Você grava bem, mas a edição é o gargalo. Com o Musetor, o vídeo sai no mesmo dia em que foi gravado.</p></div>
+      <div class="card"><h3>🙋 Quem nunca editou</h3><p>Não precisa saber nada de edição. Se você sabe mandar mensagem, sabe usar o Musetor.</p></div>
+    </div>
+    <p class="narrow" style="margin-top:24px;color:var(--muted)">Funciona no celular que você já tem, com o app do Muse. Se você tem o Muse, o Musetor funciona.</p>
+  </div>
+</section>
+
+<!-- ============ COMPARAÇÃO ============ -->
+<section class="grid-bg">
+  <div class="wrap narrow">
+    <h2>Faz a conta</h2>
+    <table class="compare">
+      <tr><td>Editor freelancer</td><td>R$ 50 a 200<br><small>por vídeo</small></td></tr>
+      <tr><td>Curso de edição<br><small>horas de aula e você continua editando</small></td><td>centenas de reais</td></tr>
+      <tr><td>App de edição<br><small>você ainda faz todo o trabalho</small></td><td>seu tempo, todo dia</td></tr>
+      <tr><td>Edite Sozinho com IA<br><small>paga uma vez, usa em todos os vídeos</small></td><td>R$ 17</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ PREÇO ============ -->
+<section id="preco">
+  <div class="wrap narrow">
+    <div class="price-box">
+      <span class="tag">Tudo o que você recebe</span>
+      <ul class="box-list">
+        <li><b>Musetor em PDF</b>: instala no Muse com uma mensagem</li>
+        <li><b>Aulas curtas em vídeo</b>: instalação, primeiro vídeo, narração e sons, comandos</li>
+        <li><b>Checklist</b>: o que mandar pro Muse pra edição sair boa</li>
+        <li><b>Onde baixar música e efeitos grátis</b>, sem direitos autorais</li>
+        <li><b>Atualizações do Musetor</b> na área de membros</li>
+      </ul>
+      <p class="old">Pagamento único, sem mensalidade</p>
+      <div class="price"><small>R$</small> 17</div>
+      <p class="micro" style="margin:0 0 22px">no Pix ou no cartão</p>
+      <a class="cta js-checkout" href="#">Quero editar sozinho agora</a>
+      <p class="micro">Você vai para a página segura da Kiwify. Paga, recebe o acesso por e-mail e já instala hoje.</p>
+    </div>
+    <div class="guarantee">
+      <div class="seal"><b>7</b><span>DIAS</span></div>
+      <div><h3>Garantia de 7 dias</h3><p>Instale, edite seus vídeos e veja se é pra você. Se não gostar, pede o reembolso dentro desse prazo pela própria plataforma e recebe 100% do valor de volta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HONESTIDADE ============ -->
+<section class="grid-bg">
+  <div class="wrap narrow">
+    <h2>O que o Musetor <span class="blue">não</span> faz</h2>
+    <p>Melhor você saber agora do que se frustrar depois.</p>
+    <ul class="checks nos">
+      <li>Não coloca música famosa (direitos autorais). Ele te mostra onde pegar música grátis.</li>
+      <li>Não copia a sua voz. Ele usa vozes prontas ou a gravação que você mandar.</li>
+      <li>Não posta nada sem você aprovar.</li>
+      <li>Não aumenta o limite de uso do Muse. Isso depende do seu plano na Meta.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap narrow">
+    <h2>Dúvidas</h2>
+    <details><summary>Preciso saber editar?</summary><p>Não. Você conversa com o Muse em português, do seu jeito. Na dúvida, responde "você decide".</p></details>
+    <details><summary>Preciso pagar o Muse?</summary><p>O Musetor funciona dentro do Muse, que tem limite de uso conforme o seu plano na Meta. Vídeos mais longos e com mais ajustes gastam mais.</p></details>
+    <details><summary>Tenho que instalar toda vez?</summary><p>Não. Você manda o PDF uma vez. Depois, em qualquer conversa nova, é só dizer "edita meu vídeo".</p></details>
+    <details><summary>Posso mandar o link do vídeo?</summary><p>Não. Mande o arquivo do vídeo, direto da galeria do celular.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento, a Kiwify manda o acesso pro seu e-mail. No Pix, costuma ser na hora.</p></details>
+    <details><summary>Isso é oficial da Meta?</summary><p>Não. O Musetor é um material independente, criado pela WK Labs, que usa o Muse. Não temos ligação com a Meta nem com o Instagram.</p></details>
+    <div style="text-align:center;margin-top:40px">
+      <a class="cta js-checkout" href="#">Quero editar sozinho por R$ 17</a>
+      <p class="micro">Pagamento único · 7 dias de garantia</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Edite Sozinho com IA</b> (Musetor) é um produto da <b>WK Labs</b>.</p>
+    <p>Material independente, sem ligação com a Meta Platforms. Muse é marca da Meta. Pagamento processado pela Kiwify.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div>Edite Sozinho com IA<b>R$ 17</b></div>
+  <a class="cta js-checkout" href="#">Quero agora</a>
+</div>
+
+<script>
+  // >>> COLE AQUI O LINK DO CHECKOUT DA KIWIFY <<<
+  var CHECKOUT = "COLE_O_LINK_DO_CHECKOUT_AQUI";
+
+  document.querySelectorAll(".js-checkout").forEach(function(a){
+    if (CHECKOUT.indexOf("http") === 0) { a.href = CHECKOUT; }
+    else { a.href = "#preco"; }
+  });
+  // barra fixa aparece depois do topo
+  var s = document.getElementById("sticky");
+  window.addEventListener("scroll", function(){
+    s.classList.toggle("show", window.scrollY > 600);
+  }, {passive:true});
+</script>
+</body>
+</html>
